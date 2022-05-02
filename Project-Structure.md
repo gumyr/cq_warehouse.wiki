@@ -20,4 +20,45 @@ Project scripts should be located here. Current there are two:
 * `build_cadquery_patch.py` which creates a patch to CadQuery adding cq_warehouse extensions.
 
 ## src/cq_warehouse
-All of the source code for cq_warehouse is located here.
+All of the source code for cq_warehouse is located here, primarily in `.py` and `.csv` files.  Each cq_warehouse package is contained in a single python file (e.g. bearing.py) where the file/module name becomes the package name (e.g. `from cq_warehouse.bearing import SingleRowTaperedRollerBearing`). Therefore, module and class names should be selected with care as they are used directly by cq_warehouse users.
+
+## tests
+All cq_warehouse source code should have unit tests and achieve 95+% coverage. All tests must pass before a new release is created.
+
+# Object Structure
+Cadquery objects should be created as a class with properties, one of which being `cq_object`, the CAD object which may be of type Workplane, Solid, Compound etc.  For example (docstrings not shown):
+```python
+class NewObject:
+
+    @property
+    def cq_object(self):
+        return self._some_prebuilt_object
+
+    def __init__(self,parameter1: type = default, ...)
+        self.parameter1 = parameter1
+        ...
+        self._some_prebuilt_object = ...
+```
+The user would use this NewObject as follows:
+```python
+from cq_warehouse.stuff import NewObject
+
+new_cad_object = NewObject(10).cq_object
+```
+Classes should expose any properties that might help a user work with that object, for example:
+```python
+screw = SocketHeadCapScrew(
+    size="M5-0.8", length=20, fastener_type="iso4762", simple=False
+)
+...
+horizonal_beam_locations = [
+    l
+    * cq.Location(
+        cq.Vector(0, 0, -VSLOT_WIDTH + screw.head_height), cq.Vector(1, 0, 0), 180
+    )
+    for l in vslot_assembly.fastenerLocations(screw)
+]
+```
+where the `screw.head_height` property is used to help position parts.
+
+Objects shouldn't use print, show, show_object, debug, export, or other similar methods.
