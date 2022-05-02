@@ -26,6 +26,7 @@ To aid with understanding how new cq_warehouse features are used there are many 
 Project scripts should be located here. Current there are two:
 * `build_extensions_doc.py` described above, and
 * `build_cadquery_patch.py` which creates a patch to CadQuery adding cq_warehouse extensions.
+Scripts should be designed to operate on Window, MacOS, and Linux OS's where possible.
 
 ## src/cq_warehouse
 All of the source code for cq_warehouse is located here, primarily in `.py` and `.csv` files.  Each cq_warehouse package is contained in a single python file (e.g. bearing.py) where the file/module name becomes the package name (e.g. `from cq_warehouse.bearing import SingleRowTaperedRollerBearing`). Therefore, module and class names should be selected with care as they are used directly by cq_warehouse users.
