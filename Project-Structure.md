@@ -11,6 +11,14 @@ The documentation is located at https://cq-warehouse.readthedocs.io/en/latest/in
 
 Extensions to the CadQuery classes present a difficulty to the sphinx system as normally classes are defined in a single module, while extensions monkey patches many new (and some existing) CadQuery methods. To cope with this complication, there is a `build_extensions_doc.py` script (in the scripts directory) that builds a version of `extensions.py` suitable for sphinx. This allows the auto-generated extensions documentation to look a though it was part of CadQuery documentation itself.
 
+Each cq_warehouse package has a `<package>.rst` file that contains the documentation for that package. These packages are listed in the `index.rst` file table of contents. The .rst file is used by the sphinx system to create the documentation in readthedocs and where possible should use constructs like:
+```python
+.. autoclass:: bearing.Bearing
+
+.. automethod:: Bearing.types
+```
+to enable the bulk of the documentation to be kept in python docstrings such that the documentation always represents the current state of the code base.
+
 ## examples
 To aid with understanding how new cq_warehouse features are used there are many examples in this directory. 
 
