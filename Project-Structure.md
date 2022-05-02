@@ -35,7 +35,7 @@ All of the source code for cq_warehouse is located here, primarily in `.py` and 
 All cq_warehouse source code should have unit tests and achieve 95+% coverage. All tests must pass before a new release is created.
 
 # Object Structure
-Cadquery objects should be created as a class with properties, one of which being `cq_object`, the CAD object which may be of type Workplane, Solid, Compound etc.  For example (docstrings not shown):
+Cadquery objects should be created as a class with properties, one of which being `cq_object`, the CAD object which may be of type Workplane, Solid, Compound etc. A single module may contain many classes or even follow the base class and derived classes pattern (e.g. the fastener and bearing packages). For example (docstrings not shown):
 ```python
 class NewObject:
 
